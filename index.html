@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Love Story Cafe and Resto</title>
+    <link rel="icon" type="image/png" href="assets/img/logo.png"/>
+	<link rel="icon" type="image/ico" href="assets/img/logo.png"/>
+    <!-- Bootstrap 4 -->
+    <link rel="stylesheet"
+          href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:'Poppins',sans-serif;
+            background:#fff7fa;
+            overflow-x:hidden;
+        }
+
+        /* HERO */
+        .hero{
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ff5fa2 0%,
+                    #ff7eb5 45%,
+                    #ff9bc7 100%
+                );
+
+            padding:60px 20px 120px;
+
+            border-radius:0 0 45px 45px;
+
+            text-align:center;
+
+            position:relative;
+
+            overflow:hidden;
+        }
+
+        /* glow background */
+        .hero::before{
+
+            content:'';
+
+            position:absolute;
+
+            width:500px;
+            height:500px;
+
+            background:
+                rgba(255,255,255,.12);
+
+            border-radius:50%;
+
+            top:-220px;
+            right:-120px;
+        }
+
+        /* curve bawah */
+        .hero::after{
+
+            content:'';
+
+            position:absolute;
+
+            bottom:-70px;
+            left:-5%;
+
+            width:110%;
+            height:140px;
+
+            background:#fff7fa;
+
+            border-radius:50%;
+        }
+
+        /* logo */
+        .logo{
+
+            width:280px;
+            max-width:90%;
+
+            position:relative;
+
+            z-index:2;
+
+            background:
+                rgba(255,255,255,.18);
+
+            padding:20px 30px;
+
+            border-radius:28px;
+
+            backdrop-filter:blur(8px);
+
+            box-shadow:
+                0 15px 40px rgba(0,0,0,.08);
+        }
+
+        /* CARD */
+        .menu-card{
+            border:none;
+            border-radius:25px;
+            overflow:hidden;
+            transition:.3s;
+            background:#fff;
+            box-shadow:0 10px 30px rgba(255,110,169,.15);
+        }
+
+        .menu-card:hover{
+            transform:translateY(-5px);
+        }
+
+        .menu-img{
+            width:100%;
+            height:210px;
+            object-fit:cover;
+        }
+
+        .menu-content{
+            padding:20px;
+        }
+
+        .menu-title{
+            font-size:18px;
+            font-weight:600;
+            margin-bottom:10px;
+            color:#444;
+        }
+
+        .price{
+            color:#ff4f93;
+            font-size:20px;
+            font-weight:700;
+            margin-bottom:15px;
+        }
+
+        .btn-add{
+            width:100%;
+            border:none;
+            background:linear-gradient(135deg,#ff6ea9,#ff4f93);
+            color:#fff;
+            padding:12px;
+            border-radius:14px;
+            font-weight:600;
+            transition:.3s;
+        }
+
+        .btn-add:hover{
+            opacity:.9;
+        }
+
+        /* FLOAT CART */
+        .floating-cart-btn{
+            position:fixed;
+            bottom:20px;
+            right:20px;
+            width:70px;
+            height:70px;
+            border:none;
+            border-radius:50%;
+            background:linear-gradient(135deg,#ff6ea9,#ff4f93);
+            color:#fff;
+            font-size:28px;
+            z-index:999;
+            box-shadow:0 12px 30px rgba(255,79,147,.4);
+        }
+
+        .floating-cart-btn span{
+            position:absolute;
+            top:-4px;
+            right:-4px;
+            width:28px;
+            height:28px;
+            border-radius:50%;
+            background:#fff;
+            color:#ff4f93;
+            font-size:13px;
+            font-weight:700;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+        }
+
+        /* MODAL */
+        .modal-content{
+            border:none;
+            border-radius:25px;
+        }
+
+        .modal-header{
+            border-bottom:1px solid #f3f3f3;
+        }
+
+        .modal-footer{
+            border-top:1px solid #f3f3f3;
+        }
+
+        .modal-title{
+            color:#ff4f93;
+            font-weight:700;
+        }
+
+        /* CART */
+        .cart-item{
+            border-bottom:1px solid #eee;
+            padding-bottom:15px;
+            margin-bottom:15px;
+        }
+
+        .qty-box{
+            width:30px;
+            height:30px;
+            border-radius:50%;
+            background:#ff4f93;
+            color:#fff;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:13px;
+            font-weight:600;
+        }
+
+        .btn-qty{
+            border:none;
+            width:30px;
+            height:30px;
+            border-radius:50%;
+            background:#ffe1ec;
+            color:#ff4f93;
+            font-weight:700;
+        }
+
+        .footer-total{
+            font-size:22px;
+            font-weight:700;
+            color:#ff4f93;
+        }
+
+        .btn-submit{
+            background:linear-gradient(135deg,#ff6ea9,#ff4f93);
+            border:none;
+            padding:14px;
+            border-radius:14px;
+            font-weight:600;
+        }
+
+        .form-control{
+            border-radius:12px;
+            height:48px;
+            border:1px solid #ffd1e2;
+        }
+
+        .table-select{
+            display:none;
+        }
+
+        @media(max-width:768px){
+
+            .menu-img{
+                height:180px;
+            }
+
+            .hero{
+                padding-bottom:70px;
+            }
+
+            .logo{
+                width:230px;
+            }
+
+        }
+
+    </style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+
+    <img src="assets/img/logo.png" class="logo">
+
+</section>
+
+<!-- MENU -->
+<div class="container mt-5 mb-5">
+
+    <div class="row">
+
+        <!-- Soup Buntut -->
+        <div class="col-md-4 col-6 mb-4">
+            <div class="menu-card">
+
+                <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=80"
+                     class="menu-img">
+
+                <div class="menu-content">
+
+                    <div class="menu-title">
+                        Soup Buntut
+                    </div>
+
+                    <div class="price">
+                        Rp 49.000
+                    </div>
+
+                    <button class="btn-add add-cart"
+                            data-name="Soup Buntut"
+                            data-price="49000">
+                        Tambah
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Soup Iga -->
+        <div class="col-md-4 col-6 mb-4">
+            <div class="menu-card">
+
+                <img src="https://images.pexels.com/photos/539451/pexels-photo-539451.jpeg" class="menu-img">
+
+                <div class="menu-content">
+
+                    <div class="menu-title">
+                        Soup Iga
+                    </div>
+
+                    <div class="price">
+                        Rp 49.000
+                    </div>
+
+                    <button class="btn-add add-cart"
+                            data-name="Soup Iga"
+                            data-price="49000">
+                        Tambah
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Soto Daging -->
+        <div class="col-md-4 col-6 mb-4">
+            <div class="menu-card">
+
+                <img src="https://images.unsplash.com/photo-1617093727343-374698b1b08d?auto=format&fit=crop&w=900&q=80"
+                     class="menu-img">
+
+                <div class="menu-content">
+
+                    <div class="menu-title">
+                        Soto Daging
+                    </div>
+
+                    <div class="price">
+                        Rp 30.000
+                    </div>
+
+                    <button class="btn-add add-cart"
+                            data-name="Soto Daging"
+                            data-price="30000">
+                        Tambah
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Blackpepper -->
+        <div class="col-md-4 col-6 mb-4">
+            <div class="menu-card">
+
+                <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=900&q=80"
+                     class="menu-img">
+
+                <div class="menu-content">
+
+                    <div class="menu-title">
+                        Rice Bowl Blackpepper
+                    </div>
+
+                    <div class="price">
+                        Rp 25.000
+                    </div>
+
+                    <button class="btn-add add-cart"
+                            data-name="Rice Bowl Blackpepper"
+                            data-price="25000">
+                        Tambah
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Teriyaki -->
+        <div class="col-md-4 col-6 mb-4">
+            <div class="menu-card">
+
+                <img src="https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=900&q=80"
+                     class="menu-img">
+
+                <div class="menu-content">
+
+                    <div class="menu-title">
+                        Rice Bowl Teriyaki
+                    </div>
+
+                    <div class="price">
+                        Rp 23.000
+                    </div>
+
+                    <button class="btn-add add-cart"
+                            data-name="Rice Bowl Teriyaki"
+                            data-price="23000">
+                        Tambah
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Asam Manis -->
+        <div class="col-md-4 col-6 mb-4">
+            <div class="menu-card">
+
+                <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80"
+                     class="menu-img">
+
+                <div class="menu-content">
+
+                    <div class="menu-title">
+                        Rice Bowl Asam Manis
+                    </div>
+
+                    <div class="price">
+                        Rp 23.000
+                    </div>
+
+                    <button class="btn-add add-cart"
+                            data-name="Rice Bowl Asam Manis"
+                            data-price="23000">
+                        Tambah
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Sambal Matah -->
+        <div class="col-md-4 col-6 mb-4">
+            <div class="menu-card">
+
+                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=900&q=80"
+                     class="menu-img">
+
+                <div class="menu-content">
+
+                    <div class="menu-title">
+                        Rice Bowl Sambal Matah
+                    </div>
+
+                    <div class="price">
+                        Rp 25.000
+                    </div>
+
+                    <button class="btn-add add-cart"
+                            data-name="Rice Bowl Sambal Matah"
+                            data-price="25000">
+                        Tambah
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- FLOATING CART -->
+<button class="floating-cart-btn"
+        data-toggle="modal"
+        data-target="#cartModal">
+
+    🛒
+
+    <span id="cart-count">
+        0
+    </span>
+
+</button>
+
+<!-- MODAL -->
+<div class="modal fade"
+     id="cartModal"
+     tabindex="-1">
+
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+                    Pesanan Anda
+                </h5>
+
+                <button class="close"
+                        data-dismiss="modal">
+                    <span>&times;</span>
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <div id="cart-list"></div>
+
+                <hr>
+
+                <div class="footer-total mb-4">
+                    Total :
+                    <span id="total-price">
+                        Rp 0
+                    </span>
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        Nama Pemesan
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           id="customer-name"
+                           placeholder="Masukkan nama">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        Tipe Pesanan
+                    </label>
+
+                    <select class="form-control"
+                            id="order-type">
+
+                        <option value="">
+                            Pilih
+                        </option>
+
+                        <option value="Dine In">
+                            Dine In
+                        </option>
+
+                        <option value="Take Away">
+                            Take Away
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group table-select">
+
+                    <label>
+                        Nomor Meja
+                    </label>
+
+                    <select class="form-control"
+                            id="table-number">
+
+                        <option>Meja 1</option>
+                        <option>Meja 2</option>
+                        <option>Meja 3</option>
+                        <option>Meja 4</option>
+                        <option>Meja 5</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button class="btn btn-submit btn-block text-white"
+                        id="submit-order">
+
+                    Submit Pesanan
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- JQUERY -->
+<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+
+<!-- BOOTSTRAP -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    function saveCart(){
+
+        localStorage.setItem('cart', JSON.stringify(cart));
+    }
+
+    function formatRupiah(number){
+
+        return 'Rp ' + number.toLocaleString('id-ID');
+    }
+
+    function renderCart(){
+
+        let html = '';
+        let total = 0;
+
+        if(cart.length == 0){
+
+            html = `
+                <div class="text-center text-muted py-4">
+                    Belum ada pesanan
+                </div>
+            `;
+
+        }else{
+
+            cart.forEach((item,index)=>{
+
+                total += item.price * item.qty;
+
+                html += `
+                    <div class="cart-item">
+
+                        <div class="d-flex justify-content-between">
+
+                            <div>
+
+                                <strong>
+                                    ${item.name}
+                                </strong>
+
+                                <div class="text-muted">
+                                    ${formatRupiah(item.price)}
+                                </div>
+
+                            </div>
+
+                            <div class="d-flex align-items-center">
+
+                                <button class="btn-qty minus"
+                                        data-index="${index}">
+                                    -
+                                </button>
+
+                                <div class="mx-2 qty-box">
+                                    ${item.qty}
+                                </div>
+
+                                <button class="btn-qty plus"
+                                        data-index="${index}">
+                                    +
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                `;
+            });
+
+        }
+
+        $('#cart-list').html(html);
+
+        $('#total-price').text(formatRupiah(total));
+
+        $('#cart-count').text(cart.length);
+
+        saveCart();
+    }
+
+    // LOAD
+    function loadData(){
+
+        renderCart();
+
+        let customerName = localStorage.getItem('customerName');
+        let orderType = localStorage.getItem('orderType');
+        let tableNumber = localStorage.getItem('tableNumber');
+
+        if(customerName){
+            $('#customer-name').val(customerName);
+        }
+
+        if(orderType){
+
+            $('#order-type').val(orderType);
+
+            if(orderType == 'Dine In'){
+                $('.table-select').show();
+            }
+        }
+
+        if(tableNumber){
+            $('#table-number').val(tableNumber);
+        }
+
+    }
+
+    loadData();
+
+    // ADD CART
+    $('.add-cart').click(function(){
+
+        let name = $(this).data('name');
+        let price = $(this).data('price');
+
+        let existing = cart.find(item => item.name == name);
+
+        if(existing){
+
+            existing.qty += 1;
+
+        }else{
+
+            cart.push({
+                name:name,
+                price:price,
+                qty:1
+            });
+
+        }
+
+        renderCart();
+    });
+
+    // PLUS
+    $(document).on('click','.plus',function(){
+
+        let index = $(this).data('index');
+
+        cart[index].qty += 1;
+
+        renderCart();
+    });
+
+    // MINUS
+    $(document).on('click','.minus',function(){
+
+        let index = $(this).data('index');
+
+        if(cart[index].qty > 1){
+
+            cart[index].qty -= 1;
+
+        }else{
+
+            cart.splice(index,1);
+        }
+
+        renderCart();
+    });
+
+    // SAVE NAME
+    $('#customer-name').keyup(function(){
+
+        localStorage.setItem('customerName', $(this).val());
+    });
+
+    // ORDER TYPE
+    $('#order-type').change(function(){
+
+        let value = $(this).val();
+
+        localStorage.setItem('orderType', value);
+
+        if(value == 'Dine In'){
+
+            $('.table-select').slideDown();
+
+        }else{
+
+            $('.table-select').slideUp();
+        }
+
+    });
+
+    // TABLE
+    $('#table-number').change(function(){
+
+        localStorage.setItem('tableNumber', $(this).val());
+    });
+
+    // SUBMIT
+    $('#submit-order').click(function(){
+
+        let name = $('#customer-name').val();
+        let type = $('#order-type').val();
+        let table = $('#table-number').val();
+
+        if(cart.length == 0){
+
+            alert('Silahkan pilih menu terlebih dahulu');
+            return;
+        }
+
+        if(name == ''){
+
+            alert('Masukkan nama pemesan');
+            return;
+        }
+
+        if(type == ''){
+
+            alert('Pilih tipe pesanan');
+            return;
+        }
+
+        let text = `Halo Love Story Cafe,%0A%0A`;
+
+        text += `Saya ingin memesan :%0A`;
+
+        cart.forEach(item=>{
+
+            text += `- ${item.name} x${item.qty}%0A`;
+        });
+
+        text += `%0ANama : ${name}%0A`;
+
+        text += `Tipe : ${type}%0A`;
+
+        if(type == 'Dine In'){
+
+            text += `Meja : ${table}%0A`;
+        }
+
+        let total = cart.reduce((a,b)=> a + (b.price * b.qty),0);
+
+        text += `Total : ${formatRupiah(total)}`;
+
+        window.open(
+            `https://wa.me/6285190899048?text=${text}`,
+            '_blank'
+        );
+
+        // RESET
+        localStorage.clear();
+
+        cart = [];
+
+        renderCart();
+
+        $('#customer-name').val('');
+        $('#order-type').val('');
+        $('#table-number').val('Meja 1');
+
+        $('.table-select').hide();
+
+        $('#cartModal').modal('hide');
+
+    });
+
+</script>
+
+</body>
+</html>
